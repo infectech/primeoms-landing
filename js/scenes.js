@@ -58,6 +58,62 @@
     track.style.setProperty('--marquee-dur', `${Math.round(list.scrollWidth / 45)}s`);
   }
 
+  /* ---- Live demo video: start overlay, replay, chapter jumps ----------- */
+  const player = $('[data-player]');
+  if (player) {
+    const video = $('[data-video]', player);
+    const start = $('[data-start]', player);
+    const startLabel = $('.player__start-text b', start);
+    const startSub = $('.player__start-text small', start);
+    const chapters = $$('[data-chapters] [data-seek]');
+
+    const begin = (at) => {
+      if (!video) return;
+      player.classList.remove('is-ended');
+      player.classList.add('is-playing');
+      video.controls = true;
+      // A chapter jump wins; otherwise a finished video restarts from the top
+      let target = typeof at === 'number' && Number.isFinite(at) ? at : null;
+      if (target === null && (video.ended || (video.duration > 0 && video.currentTime > video.duration - 0.4))) target = 0;
+      if (target !== null) {
+        // preload="none": a chapter can only seek once the metadata is in
+        if (video.readyState >= 1) video.currentTime = target;
+        else video.addEventListener('loadedmetadata', () => { video.currentTime = target; }, { once: true });
+      }
+      const played = video.play();
+      if (played && played.catch) played.catch(() => {});
+    };
+
+    start.addEventListener('click', () => begin());
+
+    if (video) {
+      video.addEventListener('ended', () => {
+        player.classList.remove('is-playing');
+        player.classList.add('is-ended');
+        video.controls = false;
+        startLabel.textContent = 'Play it again';
+        startSub.textContent = '1:17 · from the top';
+        chapters.forEach((c) => { c.classList.remove('is-active'); c.removeAttribute('aria-current'); });
+      });
+
+      // Keep the chapter index in step with playback
+      video.addEventListener('timeupdate', () => {
+        if (!chapters.length) return;
+        const t = video.currentTime;
+        let active = null;
+        chapters.forEach((c) => { if (t + 0.4 >= Number(c.dataset.seek)) active = c; });
+        chapters.forEach((c) => {
+          const on = c === active;
+          c.classList.toggle('is-active', on);
+          if (on) c.setAttribute('aria-current', 'true');
+          else c.removeAttribute('aria-current');
+        });
+      });
+
+      chapters.forEach((c) => c.addEventListener('click', () => begin(Number(c.dataset.seek))));
+    }
+  }
+
   /* ---- Count-ups -------------------------------------------------------- */
   const countUp = (el, to, dur = 1500) => {
     if (reduced) { el.textContent = fmt(to); return; }
@@ -78,7 +134,7 @@
 
   /* ---- One-shot "is-in" for the bento + staggers ---------------------- */
   $$('.bento .heat__c').forEach((c, i) => c.style.setProperty('--i', i));
-  $$('.feat-grid .reveal').forEach((c, i) => c.style.setProperty('--d', (i % 4) + Math.floor(i / 4)));
+  $$('.feat-grid .reveal, .brands-grid .reveal').forEach((c, i) => c.style.setProperty('--d', (i % 4) + Math.floor(i / 4)));
   const inIO = new IntersectionObserver((entries) => entries.forEach((en) => {
     if (!en.isIntersecting) return;
     en.target.classList.add('is-in');
