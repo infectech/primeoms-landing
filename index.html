@@ -612,19 +612,21 @@
               <span class="player__play"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>
               <span class="player__start-text"><b>Play the demo</b><small>1:17 · Bengali narration</small></span>
             </button>
+
+            <div class="player__controls" data-controls>
+              <button class="player__ctrl" type="button" data-playpause aria-label="Pause">
+                <svg class="icon icon--pause" aria-hidden="true"><use href="#i-pause"/></svg>
+                <svg class="icon icon--play" aria-hidden="true"><use href="#i-play"/></svg>
+              </button>
+              <input class="player__scrub" type="range" data-scrub min="0" max="1000" value="0" step="1" aria-label="Seek through the demo">
+              <span class="player__time" data-time>0:00 / 1:17</span>
+              <button class="player__ctrl" type="button" data-fs-exit aria-label="Exit full screen">
+                <svg class="icon" aria-hidden="true"><use href="#i-shrink"/></svg>
+              </button>
+            </div>
           </div>
-          <div class="player__controls" data-controls>
-            <span class="player__rotate-hint" aria-hidden="true">Turn your phone sideways</span>
-            <button class="player__ctrl" type="button" data-playpause aria-label="Pause">
-              <svg class="icon icon--pause" aria-hidden="true"><use href="#i-pause"/></svg>
-              <svg class="icon icon--play" aria-hidden="true"><use href="#i-play"/></svg>
-            </button>
-            <input class="player__scrub" type="range" data-scrub min="0" max="1000" value="0" step="1" aria-label="Seek through the demo">
-            <span class="player__time" data-time>0:00 / 1:17</span>
-            <button class="player__ctrl" type="button" data-fs-exit aria-label="Exit full screen">
-              <svg class="icon" aria-hidden="true"><use href="#i-shrink"/></svg>
-            </button>
-          </div>
+
+          <span class="player__rotate-hint" aria-hidden="true">Turn your phone sideways</span>
         </figure>
       </div>
 

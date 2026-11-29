@@ -1082,7 +1082,8 @@
   display: none;
   position: absolute;
   left: 50%;
-  bottom: calc(100% + 12px);
+  bottom: 24px;
+  z-index: 5;
   transform: translateX(-50%);
   padding: 6px 13px;
   border-radius: var(--r-pill);
@@ -1118,10 +1119,11 @@
 .player.is-fs .player__fs,
 .player.is-fs .player__start { display: none; }
 
-/* A landscape recording on an upright phone: turn it to fill the tall screen */
+/* A landscape recording on an upright phone: the screen turns to fill the tall
+   view, and the controls turn with it so they read upright once the phone does */
 @media (orientation: portrait) and (max-width: 640px) {
-  .player.is-fs .player__video {
-    position: absolute;
+  .player.is-fs .player__screen {
+    inset: auto;
     left: 50%;
     top: 50%;
     width: 100vh;
