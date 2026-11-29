@@ -1,6 +1,9 @@
 # Rendered promo videos stay on the local machine
 *.mp4
 
+# Except the compressed demo the landing page plays
+!assets/demo/primeoms-live-demo.mp4
+
 # Regenerable render output (frames, audio, intermediate video)
 promo/build/
 promo/genz/build/
