@@ -66,12 +66,33 @@
     const startLabel = $('.player__start-text b', start);
     const startSub = $('.player__start-text small', start);
     const chapters = $$('[data-chapters] [data-seek]');
+    const fsBtn = $('[data-fs]', player);
+    const exitBtn = $('[data-fs-exit]', player);
+    const playBtn = $('[data-playpause]', player);
+    const scrub = $('[data-scrub]', player);
+    const timeEl = $('[data-time]', player);
+
+    const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+    const syncControls = () => {
+      if (!video) return;
+      const paused = video.paused;
+      player.classList.toggle('is-paused', paused);
+      if (playBtn) playBtn.setAttribute('aria-label', paused ? 'Play' : 'Pause');
+      const total = Number.isFinite(video.duration) ? video.duration : 77;
+      if (timeEl) timeEl.textContent = `${clock(Math.floor(video.currentTime))} / ${clock(Math.round(total))}`;
+      if (scrub) {
+        const pct = total ? (video.currentTime / total) * 100 : 0;
+        scrub.value = String(Math.round(pct * 10));
+        scrub.style.setProperty('--p', `${pct.toFixed(2)}%`);
+      }
+    };
 
     const begin = (at) => {
       if (!video) return;
       player.classList.remove('is-ended');
       player.classList.add('is-playing');
-      video.controls = true;
+      video.controls = !player.classList.contains('is-fs');
       // A chapter jump wins; otherwise a finished video restarts from the top
       let target = typeof at === 'number' && Number.isFinite(at) ? at : null;
       if (target === null && (video.ended || (video.duration > 0 && video.currentTime > video.duration - 0.4))) target = 0;
@@ -94,7 +115,70 @@
         startLabel.textContent = 'Play it again';
         startSub.textContent = '1:17 · from the top';
         chapters.forEach((c) => { c.classList.remove('is-active'); c.removeAttribute('aria-current'); });
+        syncControls();
       });
+
+      ['play', 'pause', 'loadedmetadata', 'seeked'].forEach((ev) => video.addEventListener(ev, syncControls));
+
+      // Fullscreen: the element API where it exists, a fixed overlay where it doesn't (iOS)
+      const enterFs = () => {
+        player.classList.add('is-fs');
+        player.classList.remove('is-hint-off');
+        document.documentElement.classList.add('is-locked');
+        video.controls = false;
+        if (video.paused) begin();
+        syncControls();
+        clearTimeout(hintTimer);
+        hintTimer = setTimeout(() => player.classList.add('is-hint-off'), 4500);
+        if (player.requestFullscreen) player.requestFullscreen().catch(() => {});
+        else if (player.webkitRequestFullscreen) player.webkitRequestFullscreen();
+        if (exitBtn) exitBtn.focus({ preventScroll: true });
+      };
+
+      let closing = false;
+      let hintTimer = 0;
+      const exitFs = (fromBrowser) => {
+        if (closing) return;
+        closing = true;
+        clearTimeout(hintTimer);
+        player.classList.remove('is-fs', 'is-hint-off');
+        document.documentElement.classList.remove('is-locked');
+        video.controls = player.classList.contains('is-playing');
+        if (!fromBrowser) {
+          if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+          else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+        }
+        if (fsBtn) fsBtn.focus({ preventScroll: true });
+        setTimeout(() => { closing = false; }, 250);
+      };
+
+      if (fsBtn) fsBtn.addEventListener('click', enterFs);
+      if (exitBtn) exitBtn.addEventListener('click', () => exitFs(false));
+      document.addEventListener('fullscreenchange', () => {
+        if (!document.fullscreenElement && player.classList.contains('is-fs')) exitFs(true);
+      });
+      document.addEventListener('webkitfullscreenchange', () => {
+        if (!document.webkitFullscreenElement && player.classList.contains('is-fs')) exitFs(true);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && player.classList.contains('is-fs')) exitFs(false);
+      });
+
+      if (playBtn) {
+        playBtn.addEventListener('click', () => {
+          if (video.paused) begin();
+          else video.pause();
+        });
+      }
+
+      if (scrub) {
+        scrub.addEventListener('input', () => {
+          if (!Number.isFinite(video.duration) || !video.duration) return;
+          video.currentTime = (Number(scrub.value) / 1000) * video.duration;
+          syncControls();
+        });
+      }
+
 
       // Keep the chapter index in step with playback
       video.addEventListener('timeupdate', () => {

@@ -124,6 +124,9 @@
   <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.6 5.5a.6.6 0 0 1 .9-.5l8.8 6.4a.6.6 0 0 1 0 1L9.5 18.9a.6.6 0 0 1-.9-.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5.2h2.8a.5.5 0 0 1 .5.5v12.6a.5.5 0 0 1-.5.5H8a.5.5 0 0 1-.5-.5V5.7a.5.5 0 0 1 .5-.5zM13.2 5.2H16a.5.5 0 0 1 .5.5v12.6a.5.5 0 0 1-.5.5h-2.8a.5.5 0 0 1-.5-.5V5.7a.5.5 0 0 1 .5-.5z"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9.5 4.5H4.5v5"/><path d="M14.5 19.5h5v-5"/><path d="M19.5 9.5v-5h-5"/><path d="M4.5 14.5v5h5"/></symbol>
+  <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M4.5 9.5h5v-5"/><path d="M19.5 14.5h-5v5"/><path d="M14.5 4.5v5h5"/><path d="M9.5 19.5v-5h-5"/></symbol>
   <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.7-5.8"/><path d="M4.5 4.6v3.9h3.9"/></symbol>
   <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3l4-3.5v12l-4-3.5H4z"/><path d="M15 9.2a4.2 4.2 0 0 1 0 5.6"/><path d="M17.8 6.4a8 8 0 0 1 0 11.2"/></symbol>
   <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8.5 4L3 7l2 5 3-1.2V20h8v-9.2l3 1.2 2-5-5.5-3c-.8 1.8-2.1 2.8-3.5 2.8S9.3 5.8 8.5 4z"/></symbol>
@@ -597,14 +600,29 @@
       <div class="demo__stage">
         <figure class="player" data-player>
           <div class="player__screen">
-            <video class="player__video" data-video poster="assets/demo/poster.jpg" preload="none" playsinline controlslist="nodownload" aria-label="PrimeOMS live demo: dashboard, Fraud Check, orders and courier hand-off, stock levels and store settings. Bengali narration.">
+            <video class="player__video" data-video poster="assets/demo/poster.jpg" preload="none" playsinline controlslist="nodownload nofullscreen" aria-label="PrimeOMS live demo: dashboard, Fraud Check, orders and courier hand-off, stock levels and store settings. Bengali narration.">
               <source src="assets/demo/primeoms-live-demo.mp4" type="video/mp4">
               <p class="player__fallback">Your browser can’t play this video. <a href="assets/demo/primeoms-live-demo.mp4">Download the demo</a> instead.</p>
             </video>
             <span class="player__stamp" aria-hidden="true">1:17</span>
+            <button class="player__fs" type="button" data-fs aria-label="Play the demo full screen">
+              <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg>
+            </button>
             <button class="player__start" type="button" data-start>
               <span class="player__play"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>
               <span class="player__start-text"><b>Play the demo</b><small>1:17 · Bengali narration</small></span>
+            </button>
+          </div>
+          <div class="player__controls" data-controls>
+            <span class="player__rotate-hint" aria-hidden="true">Turn your phone sideways</span>
+            <button class="player__ctrl" type="button" data-playpause aria-label="Pause">
+              <svg class="icon icon--pause" aria-hidden="true"><use href="#i-pause"/></svg>
+              <svg class="icon icon--play" aria-hidden="true"><use href="#i-play"/></svg>
+            </button>
+            <input class="player__scrub" type="range" data-scrub min="0" max="1000" value="0" step="1" aria-label="Seek through the demo">
+            <span class="player__time" data-time>0:00 / 1:17</span>
+            <button class="player__ctrl" type="button" data-fs-exit aria-label="Exit full screen">
+              <svg class="icon" aria-hidden="true"><use href="#i-shrink"/></svg>
             </button>
           </div>
         </figure>

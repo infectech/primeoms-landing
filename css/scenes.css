@@ -1006,6 +1006,132 @@
 .player.is-playing .player__start { opacity: 0; pointer-events: none; }
 .player.is-ended .player__start { opacity: 1; pointer-events: auto; }
 
+/* Fullscreen (button, controls, portrait fill) */
+.player__fs {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(8, 8, 10, 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--body-on-dark);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, background-color 0.2s ease;
+}
+.player.is-playing .player__fs { opacity: 1; pointer-events: auto; }
+.player__fs:hover { background: rgba(8, 8, 10, 0.82); }
+.player__fs .icon { font-size: 16px; stroke-width: 1.8; }
+
+.player__controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  display: none;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: rgba(8, 8, 10, 0.66);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.player.is-fs .player__controls { display: flex; }
+.player__ctrl {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--body-on-dark);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+.player__ctrl:hover { background: rgba(255, 255, 255, 0.26); }
+.player__ctrl:active { transform: scale(0.94); }
+.player__ctrl .icon { font-size: 15px; fill: currentColor; stroke: none; }
+.player__ctrl .icon--play { display: none; margin-left: 2px; }
+.player.is-paused .player__ctrl .icon--pause { display: none; }
+.player.is-paused .player__ctrl .icon--play { display: block; }
+.player__scrub {
+  flex: 1;
+  min-width: 0;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--primary-on-dark) var(--p, 0%), rgba(255, 255, 255, 0.3) var(--p, 0%));
+  cursor: pointer;
+}
+.player__scrub::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border: 0; border-radius: 50%; background: #fff; }
+.player__scrub::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: #fff; }
+.player__time { flex: none; font-size: 12px; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.82); font-variant-numeric: tabular-nums; }
+.player__rotate-hint {
+  display: none;
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 12px);
+  transform: translateX(-50%);
+  padding: 6px 13px;
+  border-radius: var(--r-pill);
+  background: rgba(8, 8, 10, 0.62);
+  font-size: 12px;
+  letter-spacing: -0.1px;
+  color: rgba(255, 255, 255, 0.86);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+.player.is-hint-off .player__rotate-hint { opacity: 0; }
+@media (orientation: portrait) and (max-width: 640px) {
+  .player.is-fs .player__rotate-hint { display: block; }
+}
+
+.player.is-fs {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: #000;
+  box-shadow: none;
+  overflow: hidden;
+}
+.player.is-fs .player__screen { position: absolute; inset: 0; width: auto; height: auto; aspect-ratio: auto; }
+.player.is-fs .player__video { width: 100%; height: 100%; object-fit: contain; }
+.player.is-fs .player__stamp,
+.player.is-fs .player__fs,
+.player.is-fs .player__start { display: none; }
+
+/* A landscape recording on an upright phone: turn it to fill the tall screen */
+@media (orientation: portrait) and (max-width: 640px) {
+  .player.is-fs .player__video {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 100vh;
+    height: 100vw;
+    width: 100dvh;
+    height: 100dvw;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+}
+
 .demo__method {
   display: flex;
   align-items: center;
