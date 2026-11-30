@@ -1358,3 +1358,36 @@
   .bento .leader i::before,
   .bento .share i::before { transition: none; }
 }
+
+.features__more { margin: 44px 0 0; text-align: center; }
+.features__more .link { margin-top: 0; }
+
+/* ---- Multi Platform: one app, every device ------------------------------ */
+
+.multi2 { overflow: hidden; }
+.multi2__inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 56px;
+  align-items: center;
+}
+.multi2__copy .lead { margin-left: 0; font-size: 21px; }
+
+/* Platform logos in the PrimeOMS blue line style */
+.os-logo { color: var(--primary); }
+.os-logo .os-line { stroke: currentColor; stroke-width: 4.5; }
+.os-logo .av--xl { background: var(--canvas); }
+.orbit--os { margin: 0 auto; }
+.orbit--os .orbit__item { cursor: default; }
+.orbit--os .orbit__item .av--xl { box-shadow: 0 0 0 4px var(--tile-1), 0 14px 26px -12px rgba(11, 74, 168, 0.5); }
+.orbit--os .orbit__name { color: var(--body-on-dark); }
+.orbit--os .orbit__name small { color: var(--body-muted); }
+.orbit--os .orbit__ring--1 { border-color: rgba(255, 255, 255, 0.16); }
+.orbit--os .orbit__ring--2 { background: rgba(255, 255, 255, 0.05); }
+.orbit--os .orbit__hub { background: var(--canvas); border-radius: 26%; }
+@media (max-width: 1068px) {
+  .multi2__inner { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+}
